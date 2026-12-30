@@ -25,6 +25,7 @@ import org.fossify.musicplayer.playback.player.initializeSessionAndPlayer
 class PlaybackService : MediaLibraryService(), MediaSessionService.Listener {
     internal lateinit var player: SimpleMusicPlayer
     internal lateinit var playerListener: Player.Listener
+    internal lateinit var playCounter: PlayCounter
     internal lateinit var mediaSession: MediaLibrarySession
     internal lateinit var mediaItemProvider: MediaItemProvider
 
@@ -69,6 +70,8 @@ class PlaybackService : MediaLibraryService(), MediaSessionService.Listener {
         mediaSession.release()
         withPlayer {
             removeListener(playerListener)
+            removeListener(playCounter)
+            playCounter.release()
             release()
         }
     }

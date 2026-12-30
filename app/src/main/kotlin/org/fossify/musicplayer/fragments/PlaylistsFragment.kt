@@ -44,6 +44,7 @@ class PlaylistsFragment(context: Context, attributeSet: AttributeSet) : MyViewPa
             }
 
             playlists.sortSafely(context.config.playlistSorting)
+            playlists.addAll(0, context.audioHelper.getPlayHistoryPlaylists())
             this.playlists = playlists
 
             activity.runOnUiThread {
@@ -101,7 +102,10 @@ class PlaylistsFragment(context: Context, attributeSet: AttributeSet) : MyViewPa
     override fun onSortOpen(activity: SimpleActivity) {
         ChangeSortingDialog(activity, TAB_PLAYLISTS) {
             val adapter = getAdapter() ?: return@ChangeSortingDialog
+            val (playHistory, sortedPlaylists) = playlists.partition { it.isPlayHistory() }
+            playlists = ArrayList(sortedPlaylists)
             playlists.sortSafely(activity.config.playlistSorting)
+            playlists.addAll(0, playHistory)
             adapter.updateItems(playlists, forceUpdate = true)
         }
     }

@@ -15,16 +15,24 @@ import org.fossify.musicplayer.dialogs.NewPlaylistDialog
 import org.fossify.musicplayer.dialogs.RemovePlaylistDialog
 import org.fossify.musicplayer.extensions.audioHelper
 import org.fossify.musicplayer.extensions.config
+import org.fossify.musicplayer.helpers.MOST_PLAYED_PLAYLIST_ID
+import org.fossify.musicplayer.helpers.PLAY_HISTORY_PLAYLIST_SIZE
+import org.fossify.musicplayer.helpers.RECENTLY_PLAYED_PLAYLIST_ID
 import org.fossify.musicplayer.inlines.indexOfFirstOrNull
 import org.fossify.musicplayer.models.Events
 import org.fossify.musicplayer.models.Playlist
 import org.greenrobot.eventbus.EventBus
 
+@Suppress("TooManyFunctions")
 class PlaylistsAdapter(
     activity: BaseSimpleActivity, items: ArrayList<Playlist>, recyclerView: MyRecyclerView, itemClick: (Any) -> Unit
 ) : BaseMusicAdapter<Playlist>(items, activity, recyclerView, itemClick), RecyclerViewFastScroller.OnPopupTextUpdate {
 
     override fun getActionMenuId() = R.menu.cab_playlists
+
+    override fun getSelectableItemCount() = items.count { !it.isPlayHistory() }
+
+    override fun getIsItemSelectable(position: Int) = items.getOrNull(position)?.isPlayHistory() == false
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding = ItemPlaylistBinding.inflate(layoutInflater, parent, false)
@@ -33,7 +41,7 @@ class PlaylistsAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val playlist = items.getOrNull(position) ?: return
-        holder.bindView(playlist, allowSingleClick = true, allowLongClick = true) { itemView, _ ->
+        holder.bindView(playlist, allowSingleClick = true, allowLongClick = !playlist.isPlayHistory()) { itemView, _ ->
             setupView(itemView, playlist)
         }
         bindViewHolder(holder)
@@ -101,8 +109,12 @@ class PlaylistsAdapter(
             playlistTitle.text = if (textToHighlight.isEmpty()) playlist.title else playlist.title.highlightTextPart(textToHighlight, properPrimaryColor)
             playlistTitle.setTextColor(textColor)
 
-            val tracks = resources.getQuantityString(R.plurals.tracks_plural, playlist.trackCount, playlist.trackCount)
-            playlistTracks.text = tracks
+            val size = PLAY_HISTORY_PLAYLIST_SIZE
+            playlistTracks.text = when (playlist.id) {
+                RECENTLY_PLAYED_PLAYLIST_ID -> resources.getString(R.string.recently_played_description, size)
+                MOST_PLAYED_PLAYLIST_ID -> resources.getString(R.string.most_played_description, size)
+                else -> resources.getQuantityString(R.plurals.tracks_plural, playlist.trackCount, playlist.trackCount)
+            }
             playlistTracks.setTextColor(textColor)
         }
     }

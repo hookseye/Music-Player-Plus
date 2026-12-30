@@ -13,6 +13,7 @@ import androidx.appcompat.widget.SearchView
 import androidx.core.view.MenuItemCompat
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.dialogs.FilePickerDialog
 import org.fossify.commons.dialogs.PermissionRequiredDialog
 import org.fossify.commons.extensions.*
@@ -24,6 +25,7 @@ import org.fossify.musicplayer.adapters.TracksAdapter
 import org.fossify.musicplayer.adapters.TracksAdapter.Companion.TYPE_ALBUM
 import org.fossify.musicplayer.adapters.TracksAdapter.Companion.TYPE_FOLDER
 import org.fossify.musicplayer.adapters.TracksAdapter.Companion.TYPE_PLAYLIST
+import org.fossify.musicplayer.adapters.TracksAdapter.Companion.TYPE_PLAY_HISTORY
 import org.fossify.musicplayer.adapters.TracksAdapter.Companion.TYPE_TRACKS
 import org.fossify.musicplayer.adapters.TracksHeaderAdapter
 import org.fossify.musicplayer.databinding.ActivityTracksBinding
@@ -99,10 +101,11 @@ class TracksActivity : SimpleMusicActivity() {
     private fun refreshMenuItems() {
         binding.tracksToolbar.menu.apply {
             findItem(R.id.search).isVisible = sourceType != TYPE_ALBUM
-            findItem(R.id.sort).isVisible = sourceType != TYPE_ALBUM
+            findItem(R.id.sort).isVisible = sourceType != TYPE_ALBUM && sourceType != TYPE_PLAY_HISTORY
             findItem(R.id.add_file_to_playlist).isVisible = sourceType == TYPE_PLAYLIST
             findItem(R.id.add_folder_to_playlist).isVisible = sourceType == TYPE_PLAYLIST
             findItem(R.id.export_playlist).isVisible = sourceType == TYPE_PLAYLIST
+            findItem(R.id.clear_play_history).isVisible = sourceType == TYPE_PLAY_HISTORY
         }
     }
 
@@ -114,6 +117,7 @@ class TracksActivity : SimpleMusicActivity() {
                 R.id.add_file_to_playlist -> addFileToPlaylist()
                 R.id.add_folder_to_playlist -> addFolderToPlaylist()
                 R.id.export_playlist -> tryExportPlaylist()
+                R.id.clear_play_history -> askClearPlayHistory()
                 else -> return@setOnMenuItemClickListener false
             }
             return@setOnMenuItemClickListener true
@@ -157,7 +161,7 @@ class TracksActivity : SimpleMusicActivity() {
         val playlistType = object : TypeToken<Playlist>() {}.type
         playlist = Gson().fromJson<Playlist>(intent.getStringExtra(PLAYLIST), playlistType)
         if (playlist != null) {
-            sourceType = TYPE_PLAYLIST
+            sourceType = if (playlist!!.isPlayHistory()) TYPE_PLAY_HISTORY else TYPE_PLAYLIST
         }
 
         val albumType = object : TypeToken<Album>() {}.type
@@ -195,6 +199,20 @@ class TracksActivity : SimpleMusicActivity() {
 
                     tracks.addAll(playlistTracks)
                     listItems.addAll(tracks)
+                }
+
+                TYPE_PLAY_HISTORY -> {
+                    tracks.addAll(audioHelper.getPlayHistoryTracks(playlist!!.id))
+                    runOnUiThread {
+                        binding.tracksPlaceholder.setText(
+                            if (tracks.isEmpty()) {
+                                R.string.play_history_empty
+                            } else {
+                                org.fossify.commons.R.string.no_items_found
+                            }
+                        )
+                        binding.tracksPlaceholder.beVisibleIf(tracks.isEmpty())
+                    }
                 }
 
                 TYPE_ALBUM -> {
@@ -381,6 +399,18 @@ class TracksActivity : SimpleMusicActivity() {
                 prepareAndPlay(tracks, startIndex)
             } else {
                 PermissionRequiredDialog(this, org.fossify.commons.R.string.allow_notifications_music_player, { openNotificationSettings() })
+            }
+        }
+    }
+
+    private fun askClearPlayHistory() {
+        ConfirmationDialog(this, messageId = R.string.clear_play_history_confirmation) {
+            searchMenuItem?.collapseActionView()
+            ensureBackgroundThread {
+                audioHelper.clearPlayHistory()
+                runOnUiThread {
+                    refreshTracks()
+                }
             }
         }
     }

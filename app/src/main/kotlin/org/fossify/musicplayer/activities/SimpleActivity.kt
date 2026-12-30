@@ -2,7 +2,6 @@ package org.fossify.musicplayer.activities
 
 import org.fossify.commons.activities.BaseSimpleActivity
 import org.fossify.musicplayer.R
-import org.fossify.musicplayer.helpers.REPOSITORY_NAME
 
 open class SimpleActivity : BaseSimpleActivity() {
     override fun getAppIconIDs() = arrayListOf(
@@ -27,7 +26,8 @@ open class SimpleActivity : BaseSimpleActivity() {
         R.mipmap.ic_launcher_grey_black
     )
 
-    override fun getAppLauncherName() = getString(R.string.app_launcher_name)
+    override fun getAppLauncherName() = getString(R.string.app_name)
 
-    override fun getRepositoryName() = REPOSITORY_NAME
+    // Hides the links that would send this modified version's bug reports to the Fossify team.
+    override fun getRepositoryName(): String? = null
 }

@@ -4,7 +4,9 @@ import androidx.room.*
 import org.fossify.commons.helpers.AlphanumericComparator
 import org.fossify.commons.helpers.SORT_DESCENDING
 import org.fossify.musicplayer.extensions.sortSafely
+import org.fossify.musicplayer.helpers.MOST_PLAYED_PLAYLIST_ID
 import org.fossify.musicplayer.helpers.PLAYER_SORT_BY_TITLE
+import org.fossify.musicplayer.helpers.RECENTLY_PLAYED_PLAYLIST_ID
 
 @Entity(tableName = "playlists", indices = [(Index(value = ["id"], unique = true))])
 data class Playlist(
@@ -29,6 +31,8 @@ data class Playlist(
             return@Comparator result
         }
     }
+
+    fun isPlayHistory() = id == RECENTLY_PLAYED_PLAYLIST_ID || id == MOST_PLAYED_PLAYLIST_ID
 
     fun getBubbleText(sorting: Int) = when {
         sorting and PLAYER_SORT_BY_TITLE != 0 -> title

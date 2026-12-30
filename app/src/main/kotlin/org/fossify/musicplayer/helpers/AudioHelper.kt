@@ -4,6 +4,7 @@ import android.content.Context
 import org.fossify.commons.extensions.addBit
 import org.fossify.commons.extensions.getParentPath
 import org.fossify.commons.helpers.ensureBackgroundThread
+import org.fossify.musicplayer.R
 import org.fossify.musicplayer.extensions.*
 import org.fossify.musicplayer.inlines.indexOfFirstOrNull
 import org.fossify.musicplayer.models.*
@@ -59,6 +60,7 @@ class AudioHelper(private val context: Context) {
 
     fun updateTrackInfo(newPath: String, artist: String, title: String, oldPath: String) {
         context.tracksDAO.updateSongInfo(newPath, artist, title, oldPath)
+        context.playHistoryDAO.updatePath(oldPath, newPath)
     }
 
     fun deleteTrack(mediaStoreId: Long) {
@@ -222,6 +224,32 @@ class AudioHelper(private val context: Context) {
         playlists.forEach {
             context.tracksDAO.removePlaylistSongs(it.id)
         }
+    }
+
+    fun getPlayHistoryPlaylists() = listOf(
+        Playlist(RECENTLY_PLAYED_PLAYLIST_ID, context.getString(R.string.recently_played)),
+        Playlist(MOST_PLAYED_PLAYLIST_ID, context.getString(R.string.most_played))
+    )
+
+    fun getPlayHistoryTracks(playlistId: Int): ArrayList<Track> {
+        val tracks = if (playlistId == MOST_PLAYED_PLAYLIST_ID) {
+            context.playHistoryDAO.getMostPlayed(PLAY_HISTORY_PLAYLIST_SIZE)
+        } else {
+            context.playHistoryDAO.getRecentlyPlayed(PLAY_HISTORY_PLAYLIST_SIZE)
+        }
+
+        return tracks.applyProperFilenames(config.showFilename)
+    }
+
+    fun addToPlayHistory(track: Track) {
+        // the player can hold an outdated path if the file was renamed
+        val path = getTrack(track.mediaStoreId)?.path ?: track.path
+        val playCount = context.playHistoryDAO.getItem(path)?.playCount ?: 0
+        context.playHistoryDAO.insert(PlayHistoryItem(path, System.currentTimeMillis(), playCount + 1))
+    }
+
+    fun clearPlayHistory() {
+        context.playHistoryDAO.deleteAll()
     }
 
     fun removeInvalidAlbumsArtists() {

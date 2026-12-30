@@ -37,6 +37,8 @@ android {
         versionName = project.property("VERSION_NAME").toString()
         versionCode = project.property("VERSION_CODE").toString().toInt()
         vectorDrawables.useSupportLibrary = true
+        // Fossify Commons looks for the launcher icons under the app ID, without ".debug".
+        manifestPlaceholders["launcherPackage"] = project.property("APP_ID").toString()
         ksp {
             arg("room.schemaLocation", "$projectDir/schemas")
         }
@@ -115,7 +117,7 @@ android {
         )
     }
 
-    namespace = project.property("APP_ID").toString()
+    namespace = "org.fossify.musicplayer"
 
     lint {
         checkReleaseBuilds = false

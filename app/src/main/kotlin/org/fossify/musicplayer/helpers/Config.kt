@@ -114,6 +114,11 @@ class Config(context: Context) : BaseConfig(context) {
             .putStringSet(TRACKS_REMOVED_FROM_ALL_TRACKS_PLAYLIST, tracksRemovedFromAllTracksPlaylist)
             .apply()
 
+    // the song that was last added to the play history, empty once another listen begins
+    var countedMediaId: String
+        get() = prefs.getString(COUNTED_MEDIA_ID, "")!!
+        set(countedMediaId) = prefs.edit().putString(COUNTED_MEDIA_ID, countedMediaId).apply()
+
     var showTabs: Int
         get() = prefs.getInt(SHOW_TABS, ALL_TABS_MASK)
         set(showTabs) = prefs.edit().putInt(SHOW_TABS, showTabs).apply()

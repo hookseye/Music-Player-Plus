@@ -1,62 +1,40 @@
-# Fossify Music Player
+# Music Player Plus
 
-<img alt="Logo" src="graphics/icon.webp" width="120" />
+An unofficial copy of [Fossify Music Player](https://github.com/FossifyOrg/Music-Player) that adds **Recently played** and **Most played** lists. Works offline, and the play history stays on your phone.
 
-<a href='https://play.google.com/store/apps/details?id=org.fossify.musicplayer'><img alt='Get it on Google Play' src='https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png' height=80/></a> <a href="https://f-droid.org/packages/org.fossify.musicplayer/"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on-en.svg" alt="Get it on F-Droid" height=80/></a> <a href="https://apt.izzysoft.de/fdroid/index/apk/org.fossify.musicplayer"><img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height=80/></a>
+**[Download the APK](https://github.com/hookseye/Music-Player-Plus/releases/latest)** (Android 8 or newer)
 
-Introducing Fossify Music Player – your gateway to uninterrupted musical enjoyment. Say goodbye to intrusive ads and hello to a seamless music experience
-designed to accompany you wherever you go.
+> Modified from Fossify Music Player 1.8.6 on 31 December 2026. The Fossify team does not make or support this version, so please report problems [here](https://github.com/hookseye/Music-Player-Plus/issues), not to them.
 
-**🚫 AD-FREE LISTENING:**  
-We understand the value of your time and the sanctity of your music experience. That's why Fossify Music Player is completely ad-free. No distractions, just
-pure musical bliss. Whether you're at home, on the go, or exploring the great outdoors, enjoy your music without interruptions.
+## How the lists work
 
-**📶 OFFLINE ACCESS:**  
-Take your music with you wherever you go, even to Mars. Fossify Music Player operates offline, ensuring you can enjoy your favorite tracks anytime, anywhere,
-without needing an internet connection.
+- Both are at the top of the **Playlists** tab and hold up to 100 songs each.
+- A song counts once you have listened to 30 seconds of it, or half of it if it is shorter than a minute. Skipped songs don't count, and each repeat counts again.
+- To empty both lists and reset the counts, open either one and choose **Clear play history** from the menu.
+- Counting starts when you install this app. Moving or renaming a file outside the app starts its count again.
 
-**🚀 LIGHTNING-FAST AND EFFICIENT:**  
-Worried about draining your battery while indulging in your favorite tunes? Despite its rich features, Fossify Music Player maintains a small app size, ensuring
-quick and hassle-free download and installation. Experience swift navigation and seamless performance while indulging in your favorite melodies.
+## Moving from the original app
 
-**🎚️ POWERFUL EQUALIZER:**  
-Elevate your listening experience with our powerful equalizer, offering a range of presets to suit every genre and audio preference. Adjust the music effects
-based on your mood, genre, or even your audio setup for an immersive sound experience.
+It has its own app ID, so it sits beside the original player and your music files are not touched. To bring a playlist over, open it in the original app and choose **Export playlist**, then use **Import playlist** in the Playlists tab here.
 
-**🌙 SLEEP TIMER FOR RELAXING NIGHTS:**  
-Soothe your nights with the Sleep Timer feature. Choose your favorite tunes and let them gently fade away as you drift off to sleep. Enjoy a peaceful night's
-rest without worrying about the music playing on.
+## What is different
 
-**📜 PLAYLIST MANAGEMENT:**  
-Create and manage your playlists effortlessly. Organize your music library, customize track labels, and even edit song information to your liking. Shuffle,
-repeat, skip, and forward your tracks with ease.
+- The two lists and the play history behind them
+- Its own name and app ID (`org.fossify.musicplayer.plus`)
+- About no longer links to the Fossify bug tracker, and its FAQ says this is a modified version
 
-**🔒 PRIVACY ASSURED:**  
-Your privacy is our top priority. Fossify Music Player does not collect or share any user information with third parties. Enjoy peace of mind knowing that your
-the musical journey remains private and secure.
+There are no automatic updates. Tested on an Android 16 emulator only.
 
-**🌈 MODERN DESIGN & USER-FRIENDLY INTERFACE:**  
-Enjoy a clean, modern design with a user-friendly interface. The app features a material design and a dark theme option, providing a visually appealing and
-comfortable user experience.
+## Build
 
-**🎨 CUSTOMIZABLE INTERFACE:**  
-Personalize your music experience with customizable widgets and interface colors. Control your music effortlessly from the status bar, widget, or headphone
-buttons, all tailored to your preferences.
+Needs JDK 17 or newer and the Android SDK (platform 36). For a signed APK, first copy `keystore.properties_sample` to `keystore.properties` and fill it in.
 
-**🌐 OPEN-SOURCE TRANSPARENCY:**  
-Your privacy is a top priority. Fossify Music Player operates completely offline, completely free of ads, and does not request unnecessary permissions. Moreover,
-it is fully open-source, providing you with peace of mind, as you have access to the source code for security and privacy audits.
+```
+./gradlew :app:assembleFossRelease
+```
 
-Experience music the way it's meant to be – uninterrupted, personalized, and immersive. Download Fossify Music Player now and embark on a musical journey like
-never before.
+The changes are on the `plus` branch, on top of the `1.8.6` tag.
 
-➡️ Explore more Fossify apps: https://www.fossify.org<br>
-➡️ Open-Source Code: https://www.github.com/FossifyOrg<br>
-➡️ Join the community on Reddit: https://www.reddit.com/r/Fossify<br>
-➡️ Connect on Telegram: https://t.me/Fossify
+## License
 
-<div align="center">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.png" width="30%">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_en-US.png" width="30%">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_en-US.png" width="30%">
-</div>
+[GPL-3.0](LICENSE), like the original. All credit for the player goes to [Fossify](https://www.fossify.org) and its contributors.

@@ -538,6 +538,7 @@ class MainActivity : SimpleMusicActivity() {
         val licenses = LICENSE_EVENT_BUS or LICENSE_GLIDE or LICENSE_M3U_PARSER or LICENSE_AUTOFITTEXTVIEW
 
         val faqItems = arrayListOf(
+            FAQItem(R.string.modified_version_title, R.string.modified_version_text),
             FAQItem(R.string.faq_1_title, R.string.faq_1_text),
             FAQItem(org.fossify.commons.R.string.faq_1_title_commons, org.fossify.commons.R.string.faq_1_text_commons),
             FAQItem(org.fossify.commons.R.string.faq_4_title_commons, org.fossify.commons.R.string.faq_4_text_commons),

@@ -57,6 +57,14 @@
     <string name="track_number">Track number</string>
     <string name="use_for_this_playlist">Use for this playlist only</string>
     <string name="use_for_this_album">Use for this album only</string>
+    <!-- Play history -->
+    <string name="recently_played">Recently played</string>
+    <string name="recently_played_description">The last %d songs you listened to</string>
+    <string name="most_played">Most played</string>
+    <string name="most_played_description">The %d songs you listen to most</string>
+    <string name="play_history_empty">Songs appear here after you listen to them for 30 seconds</string>
+    <string name="clear_play_history">Clear play history</string>
+    <string name="clear_play_history_confirmation">This will empty both Recently played and Most played, and all play counts start again from zero. Continue?</string>
     <!-- Artists -->
     <string name="artists">Artists</string>
     <string name="folders">Folders</string>
@@ -86,6 +94,8 @@
     <string name="exclude_folder_description">Excluding a folder will prevent the displaying of all audio files within. Files manually added to playlists will not be affected.</string>
     <string name="rescan_media">Rescan media</string>
     <!-- FAQ -->
+    <string name="modified_version_title">Is this the official Fossify Music Player?</string>
+    <string name="modified_version_text">No. This is an unofficial, modified copy that adds Recently played and Most played. The Fossify team does not make or support it, so please do not send them problems with it. Source code and issue reports: https://github.com/hookseye/Music-Player-Plus</string>
     <string name="faq_1_title">How can I fast-forward songs?</string>
     <string name="faq_1_text">You can click on the current or max duration texts near the seekbar, that will move the song either backward, or forward.</string>
     <!--

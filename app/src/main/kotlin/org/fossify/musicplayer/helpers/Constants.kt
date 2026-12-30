@@ -6,6 +6,12 @@ import org.fossify.commons.helpers.PERMISSION_WRITE_STORAGE
 import org.fossify.commons.helpers.isTiramisuPlus
 
 const val ALL_TRACKS_PLAYLIST_ID = 1
+
+// these playlists are filled from the play history and are not stored in the database
+const val RECENTLY_PLAYED_PLAYLIST_ID = -2
+const val MOST_PLAYED_PLAYLIST_ID = -3
+const val PLAY_HISTORY_PLAYLIST_SIZE = 100
+
 const val EQUALIZER_PRESET_CUSTOM = -1
 
 const val ARTIST = "artist"
@@ -64,6 +70,7 @@ const val WAS_ALL_TRACKS_PLAYLIST_CREATED = "was_all_tracks_playlist_created"
 const val TRACKS_REMOVED_FROM_ALL_TRACKS_PLAYLIST = "tracks_removed_from_all_tracks_playlist"
 const val LAST_EXPORT_PATH = "last_export_path"
 const val EXCLUDED_FOLDERS = "excluded_folders"
+const val COUNTED_MEDIA_ID = "counted_media_id"
 const val SORT_PLAYLIST_PREFIX = "sort_playlist_"
 
 const val SEEK_INTERVAL_MS = 10000L
@@ -120,7 +127,5 @@ const val MIME_TYPE_M3U = "audio/x-mpegurl"
 const val M3U_HEADER = "#EXTM3U"
 const val M3U_ENTRY = "#EXTINF:"
 const val M3U_DURATION_SEPARATOR = ","
-
-const val REPOSITORY_NAME = "Music-Player"
 
 fun getPermissionToRequest() = if (isTiramisuPlus()) PERMISSION_READ_MEDIA_AUDIO else PERMISSION_WRITE_STORAGE

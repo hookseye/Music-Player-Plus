@@ -262,5 +262,6 @@ class TracksAdapter(
         const val TYPE_FOLDER = 2
         const val TYPE_ALBUM = 3
         const val TYPE_TRACKS = 4
+        const val TYPE_PLAY_HISTORY = 5
     }
 }
